@@ -17,6 +17,8 @@ struct VoiceAgentApp: App {
     private let audioOptions: AudioOptions
 
     init() {
+        AudioSessionCoordinator.disableAutomaticConfiguration()
+
         session = Session(
             tokenSource: LocalPCSource(),
             options: SessionOptions(room: Room(roomOptions: RoomOptions(

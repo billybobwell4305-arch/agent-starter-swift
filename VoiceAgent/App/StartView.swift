@@ -53,6 +53,7 @@ struct StartView: View {
 
     private func connectButton() -> some View {
         AsyncButton {
+            AudioSessionCoordinator.configureForConnection()
             await session.start()
         } label: {
             HStack {
