@@ -15,9 +15,12 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>VoiceAgent captures your screen so the AI co-pilot can watch your game.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<string>screen-capture</string>
 	</array>
 </dict>
 </plist>
