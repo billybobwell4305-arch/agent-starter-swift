@@ -1,0 +1,21 @@
+workflows:
+  ios-unsigned:
+    name: Build Unsigned IPA
+    instance_type: mac_mini_m2
+    scripts:
+      - name: Build Unsigned Archive
+        script: |
+          xcodebuild -project VoiceAgent.xcodeproj \
+            -scheme VoiceAgent \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -archivePath build/VoiceAgent.xcarchive \
+            archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+      - name: Package IPA
+        script: |
+          mkdir -p build/Payload
+          cp -r build/VoiceAgent.xcarchive/Products/Applications/VoiceAgent.app build/Payload/
+          cd build && zip -r RocketCompanion.ipa Payload
+    artifacts:
+      - build/RocketCompanion.ipa
